@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIJI BOY | Step Into Style</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN for rapid styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            light: '#ffffff',
+                            accent: '#FF5A00', // Neon Orange Accent
+                            accentHover: '#e04f00'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5A00;
+        }
+
+        /* Loader Animation */
+        .loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background-color: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loader {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px #FF5A00;
+            position: relative;
+        }
+        .loader::before {
+            content: "JIJI BOY";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            color: #FF5A00;
+            overflow: hidden;
+            animation: fillText 1.5s linear infinite alternate;
+        }
+        @keyframes fillText {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        /* Hero Background Ken Burns Effect */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            animation: zoomBg 20s infinite alternate linear;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.9) 100%);
+            z-index: -1;
+        }
+        @keyframes zoomBg {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            width: 30px;
+            height: 50px;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            position: relative;
+        }
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: #FF5A00;
+            border-radius: 50%;
+            animation: scrollDown 2s infinite;
+        }
+        @keyframes scrollDown {
+            0% { top: 8px; opacity: 1; }
+            100% { top: 32px; opacity: 0; }
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .product-card:hover .img-zoom {
+            transform: scale(1.1);
+        }
+
+        /* Navbar Glass Effect */
+        .nav-scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">JIJI BOY</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="font-heading font-black text-2xl tracking-tighter text-white">
+                JIJI<span class="text-brand-accent">BOY</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center font-medium text-sm tracking-wide">
+                <a href="#home" class="hover:text-brand-accent transition-colors">HOME</a>
+                <a href="#products" class="hover:text-brand-accent transition-colors">COLLECTION</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">ABOUT</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">CONTACT</a>
+                <a href="#products" class="bg-brand-accent hover:bg-brand-accentHover text-white px-6 py-2 rounded-full transition-all transform hover:scale-105">SHOP NOW</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-white focus:outline-none" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-dark flex flex-col items-center py-6 space-y-6 shadow-2xl border-t border-gray-800 md:hidden">
+            <a href="#home" class="mobile-link text-lg font-medium hover:text-brand-accent">HOME</a>
+            <a href="#products" class="mobile-link text-lg font-medium hover:text-brand-accent">COLLECTION</a>
+            <a href="#about" class="mobile-link text-lg font-medium hover:text-brand-accent">ABOUT</a>
+            <a href="#contact" class="mobile-link text-lg font-medium hover:text-brand-accent">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="relative h-screen flex flex-col justify-center items-center text-center overflow-hidden">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="relative z-10 px-4 max-w-4xl mx-auto mt-16">
+            <h1 data-aos="fade-up" data-aos-duration="1000" class="font-heading font-black text-5xl md:text-7xl lg:text-8xl uppercase leading-tight mb-4 text-white drop-shadow-lg">
+                Step Into <span class="text-brand-accent">Style</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" class="text-lg md:text-2xl text-gray-300 font-light mb-10 tracking-wide">
+                Premium. Comfortable. Unapologetic.
+            </p>
+            <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                <a href="#products" class="inline-block bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-lg py-4 px-10 rounded-full transition-all transform hover:scale-105 hover:shadow-[0_0_20px_rgba(255,90,0,0.5)]">
+                    EXPLORE THE DROP
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+            <span class="text-xs mb-2 tracking-widest uppercase font-semibold">Scroll</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section id="products" class="py-24 bg-brand-black">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-heading font-black text-4xl md:text-5xl uppercase mb-4">Latest <span class="text-brand-accent">Drops</span></h2>
+                <div class="w-24 h-1 bg-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Product 1 -->
+                <div class="product-card bg-brand-dark rounded-2xl overflow-hidden shadow-lg group relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-4 right-4 z-10 bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase">New</div>
+                    <div class="img-zoom-container h-80 w-full bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" alt="JIJI Ignite Red" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-heading font-bold text-xl uppercase">JIJI Ignite</h3>
+                            <span class="text-brand-accent font-bold text-xl">$189</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">High-performance streetwear silhouette built for maximum comfort.</p>
+                        <button class="w-full bg-white text-brand-black font-bold py-3 rounded-lg group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                            BUY NOW <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-brand-dark rounded-2xl overflow-hidden shadow-lg group relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-zoom-container h-80 w-full bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1974&auto=format&fit=crop" alt="JIJI Phantom" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-heading font-bold text-xl uppercase">JIJI Phantom</h3>
+                            <span class="text-brand-accent font-bold text-xl">$165</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">Sleek, aerodynamic design with responsive cushioning technology.</p>
+                        <button class="w-full bg-white text-brand-black font-bold py-3 rounded-lg group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                            BUY NOW <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-brand-dark rounded-2xl overflow-hidden shadow-lg group relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-4 right-4 z-10 bg-white text-brand-black text-xs font-bold px-3 py-1 rounded-full uppercase">Limited</div>
+                    <div class="img-zoom-container h-80 w-full bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto=format&fit=crop" alt="JIJI Neon Wave" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-heading font-bold text-xl uppercase">JIJI Neon Wave</h3>
+                            <span class="text-brand-accent font-bold text-xl">$210</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">Vibrant colorway featuring our signature breathable mesh upper.</p>
+                        <button class="w-full bg-white text-brand-black font-bold py-3 rounded-lg group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                            BUY NOW <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="py-24 bg-brand-dark relative overflow-hidden">
+        <!-- Abstract background shape -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-accent rounded-full filter blur-[120px] opacity-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent rounded-full filter blur-[150px] opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <!-- Image Side -->
+            <div data-aos="fade-right" class="relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=2015&auto=format&fit=crop" alt="Urban Fashion" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-brand-black bg-opacity-30"></div>
+                </div>
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-6 -right-6 bg-brand-accent text-white p-6 rounded-xl shadow-xl hidden md:block" data-aos="zoom-in" data-aos-delay="300">
+                    <p class="font-heading font-black text-4xl mb-1">10+</p>
+                    <p class="text-sm font-semibold uppercase tracking-wider">Years of Excellence</p>
+                </div>
+            </div>
+
+            <!-- Text Side -->
+            <div data-aos="fade-left">
+                <h4 class="text-brand-accent font-bold uppercase tracking-widest mb-2">The Brand Story</h4>
+                <h2 class="font-heading font-black text-4xl md:text-5xl uppercase mb-6 leading-tight">More Than Just <br>A Sneaker.</h2>
+                <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                    JIJI BOY was born on the streets, fueled by youth culture and a passion for pushing boundaries. We craft premium footwear that doesn't compromise on comfort, designed for those who dare to stand out.
+                </p>
+
+                <div class="space-y-6">
+                    <div class="flex items-start group">
+                        <div class="w-12 h-12 rounded-full bg-brand-black flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 shrink-0">
+                            <i class="fas fa-bullseye text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg mb-1">Our Mission</h4>
+                            <p class="text-gray-400 text-sm">To empower the next generation with footwear that inspires confidence and self-expression with every step.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start group">
+                        <div class="w-12 h-12 rounded-full bg-brand-black flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 shrink-0">
+                            <i class="fas fa-eye text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg mb-1">Our Vision</h4>
+                            <p class="text-gray-400 text-sm">To become the global symbol of fearless fashion, blending athletic performance with high-end streetwear aesthetics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-brand-black">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-2 gap-16">
+                
+                <!-- Contact Info -->
+                <div data-aos="fade-right">
+                    <h2 class="font-heading font-black text-4xl md:text-5xl uppercase mb-6">Let's <span class="text-brand-accent">Connect</span></h2>
+                    <p class="text-gray-400 mb-10 text-lg">Got a question about a drop, sizing, or just want to say hi? Drop us a line and our team will get back to you.</p>
+                    
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-map-marker-alt w-6 text-brand-accent text-xl"></i>
+                            <span class="ml-4">123 Sneaker Ave, Kicks City, NY 10001</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-envelope w-6 text-brand-accent text-xl"></i>
+                            <span class="ml-4">hello@jijiboy.com</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-phone w-6 text-brand-accent text-xl"></i>
+                            <span class="ml-4">+1 (555) 123-4567</span>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-lg mb-4 uppercase tracking-wider">Follow The Movement</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 rounded-full bg-brand-dark flex items-center justify-center text-white hover:bg-brand-accent hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-brand-dark flex items-center justify-center text-white hover:bg-brand-accent hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-brand-dark flex items-center justify-center text-white hover:bg-brand-accent hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-brand-dark flex items-center justify-center text-white hover:bg-brand-accent hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div data-aos="fade-left" class="bg-brand-dark p-8 md:p-10 rounded-2xl shadow-xl border border-gray-800">
+                    <form onsubmit="event.preventDefault(); alert('Message sent successfully! Welcome to the JIJI BOY family.');">
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
+                            <input type="text" id="name" required class="w-full bg-brand-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" placeholder="John Doe">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                            <input type="email" id="email" required class="w-full bg-brand-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" placeholder="john@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Your Message</label>
+                            <textarea id="message" rows="4" required class="w-full bg-brand-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors resize-none" placeholder="What's on your mind?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-4 rounded-lg transition-all transform hover:scale-[1.02] uppercase tracking-wide">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] py-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <a href="#" class="font-heading font-black text-2xl tracking-tighter text-white">
+                    JIJI<span class="text-brand-accent">BOY</span>
+                </a>
+                <p class="text-gray-500 text-sm mt-2">© 2026 JIJI BOY Official. All rights reserved.</p>
+            </div>
+            
+            <div class="flex space-x-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-brand-accent transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-brand-accent transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-brand-accent transition-colors">Shipping & Returns</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true, // whether animation should happen only once - while scrolling down
+            offset: 100, // offset (in px) from the original trigger point
+            duration: 800, // values from 0 to 3000, with step 50ms
+            easing: 'ease-out-cubic', // default easing for AOS animations
+        });
+
+        // Loader removal
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1000); // 1s artificial delay to show off the loader
+        });
+
+        // Sticky Navbar effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.querySelector('i').classList.remove('fa-times');
+                mobileBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
